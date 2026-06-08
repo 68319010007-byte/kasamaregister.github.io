@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>แบบฟอร์มสมัครสมาชิกและข้อมูลบุคคล</title>
+    <title>ระบบลงทะเบียนสมาชิกนักศึกษาใหม่</title>
     <style>
-        /* รีเซ็ตค่าพื้นฐานและกำหนด Font */
+        /* รีเซ็ตและตั้งค่าฟอนต์พื้นฐาน */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Prompt', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Prompt', 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
-            background-color: #f1f5f9; /* สีพื้นหลังสไตล์คลีนไอที */
-            color: #334155;
+            background-color: #f3f4f6; /* สีเทาอ่อนสบายตา */
+            color: #1f2937;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -23,210 +23,210 @@
             padding: 40px 20px;
         }
 
-        /* กล่องคอนเทนเนอร์หลักของฟอร์ม */
-        .form-container {
+        /* กล่องฟอร์มลงทะเบียน */
+        .register-card {
             background-color: #ffffff;
             width: 100%;
-            max-width: 600px;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-top: 8px solid #10b981; /* แถบสีเขียวประจำสถาบัน/การศึกษา */
         }
 
-        .form-header {
+        .register-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
 
-        .form-header h2 {
-            color: #1e3a8a; /* สีน้ำเงินเข้ม Professional */
-            font-size: 24px;
+        .register-header h2 {
+            color: #065f46; /* สีเขียวเข้มเพื่อความเป็นทางการ */
+            font-size: 26px;
+            font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .form-header p {
-            color: #64748b;
+        .register-header p {
+            color: #6b7280;
             font-size: 14px;
         }
 
-        /* จัดการกลุ่มของ Input แต่ละตัว */
+        /* การจัดกลุ่มตระกูล Input */
         .form-group {
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
-        /* สไตล์ของข้อความกำกับหัวข้อ Input */
-        label.main-label {
+        /* ข้อความระบุหัวข้อของช่องกรอก */
+        label.field-title {
             display: block;
             font-weight: 600;
             margin-bottom: 8px;
-            color: #1e293b;
+            color: #374151;
             font-size: 15px;
         }
 
-        /* เครื่องหมายดอกจันสำหรับฟิลด์ที่บังคับกรอก */
-        .required {
+        .required-star {
             color: #ef4444;
             margin-left: 2px;
         }
 
-        /* สไตล์รวมของ Input Control ชนิดกล่องข้อความ/ตัวเลือก */
+        /* สไตล์หลักของกล่องกรอกข้อความและ Select */
         .form-control {
             width: 100%;
             padding: 12px 16px;
             font-size: 15px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #d1d5db;
             border-radius: 8px;
             background-color: #fff;
-            color: #334155;
+            color: #1f2937;
             outline: none;
             transition: all 0.2s ease-in-out;
         }
 
-        /* เอฟเฟกต์เมื่อคลิกหรือ Focus ที่ Input */
+        /* การเปลี่ยนสีเมื่อผู้ใช้คลิกเข้าไปพิมพ์ (Focus) */
         .form-control:focus {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
         }
 
-        /* ความสูงเฉพาะของ Textarea */
+        /* ตั้งค่าเฉพาะเจาะจงให้กล่องข้อความยาว (Textarea) */
         textarea.form-control {
-            min-height: 110px;
-            resize: vertical; /* ยืดหดแนวตั้งได้ */
+            min-height: 100px;
+            resize: vertical;
         }
 
-        /* จัดการหน้าตาของตัวเลือก Radio และ Checkbox */
-        .options-layout {
+        /* เลย์เอาต์สำหรับตัวเลือก Radio และ Checkbox */
+        .options-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
             margin-top: 6px;
         }
 
-        .option-item {
+        .option-label {
             display: flex;
             align-items: center;
             gap: 10px;
             cursor: pointer;
             font-weight: 400;
             font-size: 15px;
-            color: #475569;
+            color: #4b5563;
         }
 
-        /* ขยายขนาดช่องติ๊กเล็กน้อยเพื่อให้กดง่ายขึ้น (UX ดีขึ้น) */
-        .option-item input[type="radio"],
-        .option-item input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: #3b82f6; /* เปลี่ยนสีไอคอนติ๊กเป็นสีน้ำเงิน */
+        /* ปรับดีไซน์ปุ่มติ๊กให้ใหญ่และง่ายต่อการแตะบนมือถือ */
+        .option-label input[type="radio"],
+        .option-label input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            accent-color: #10b981; /* เปลี่ยนสีติ๊กถูกให้เข้ากับธีมเขียว */
             cursor: pointer;
         }
 
-        /* ปุ่มกดส่งข้อมูล (Submit Button) */
+        /* ปุ่มส่งข้อมูล (Submit Button) */
         .btn-submit {
             width: 100%;
-            padding: 14px;
-            background-color: #2563eb;
+            padding: 15px;
+            background-color: #10b981;
             color: #ffffff;
             border: none;
             border-radius: 8px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
             transition: all 0.2s ease;
-            margin-top: 10px;
+            margin-top: 15px;
         }
 
-        /* เอฟเฟกต์เมื่อเอาเมาส์ไปชี้ที่ปุ่ม */
         .btn-submit:hover {
-            background-color: #1d4ed8;
-            box-shadow: 0 4px 12px -1px rgba(29, 78, 216, 0.3);
+            background-color: #059669;
+            box-shadow: 0 4px 12px -1px rgba(5, 150, 105, 0.3);
         }
-        
-        /* เอฟเฟกต์เมื่อกดคลิกที่ปุ่ม */
+
         .btn-submit:active {
-            transform: scale(0.98);
+            transform: scale(0.99);
         }
     </style>
 </head>
 <body>
 
-<div class="form-container">
-    <div class="form-header">
-        <h2>ลงทะเบียนผู้ร่วมงาน</h2>
-        <p>กรุณากรอกข้อมูลด้านล่างให้ครบถ้วนเพื่อสิทธิประโยชน์ของคุณ</p>
+<div class="register-card">
+    <div class="register-header">
+        <h2>ระบบลงทะเบียนสมาชิกนักศึกษา</h2>
+        <p>สำหรับนักศึกษาเข้าใช้งานระบบสารสนเทศและเครือข่ายของมหาวิทยาลัย</p>
     </div>
 
-    <form action="/submit-form-endpoint" method="POST">
+    <form action="/api/student-register" method="POST">
         
         <div class="form-group">
-            <label for="fullName" class="main-label">ชื่อ - นามสกุล <span class="required">*</span></label>
-            <input type="text" id="fullName" name="fullName" class="form-control" placeholder="เช่น นายสมชาย ใจดี" required>
+            <label for="studentId" class="field-title">รหัสนักศึกษา <span class="required-star">*</span></label>
+            <input type="text" id="studentId" name="studentId" class="form-control" placeholder="ระบุรหัสนักศึกษา 10-13 หลัก" required>
         </div>
 
         <div class="form-group">
-            <label for="userEmail" class="main-label">อีเมลติดต่อ <span class="required">*</span></label>
-            <input type="email" id="userEmail" name="userEmail" class="form-control" placeholder="example@domain.com" required>
+            <label for="studentEmail" class="field-title">อีเมลมหาวิทยาลัย (หรืออีเมลส่วนตัว) <span class="required-star">*</span></label>
+            <input type="email" id="studentEmail" name="studentEmail" class="form-control" placeholder="u.student@university.ac.th" required>
         </div>
 
         <div class="form-group">
-            <label for="userPassword" class="main-label">รหัสผ่านสำหรับเข้าสู่ระบบ <span class="required">*</span></label>
-            <input type="password" id="userPassword" name="userPassword" class="form-control" minlength="8" placeholder="ต้องมีความยาวอย่างน้อย 8 ตัวอักษร" required>
+            <label for="accountPassword" class="field-title">ตั้งรหัสผ่านสำหรับเข้าสู่ระบบ <span class="required-star">*</span></label>
+            <input type="password" id="accountPassword" name="accountPassword" class="form-control" minlength="8" placeholder="ความยาวไม่น้อยกว่า 8 ตัวอักษร" required>
         </div>
 
         <div class="form-group">
-            <label for="jobPosition" class="main-label">ตำแหน่งงานที่สนใจ</label>
-            <select id="jobPosition" name="jobPosition" class="form-control">
-                <option value="">-- กรุณาเลือกตำแหน่ง --</option>
-                <option value="frontend">Frontend Developer</option>
-                <option value="backend">Backend Developer</option>
-                <option value="fullstack">Fullstack Developer</option>
-                <option value="designer">UI/UX Designer</option>
+            <label for="faculty" class="field-title">คณะ / สำนักวิชา</label>
+            <select id="faculty" name="faculty" class="form-control">
+                <option value="">-- กรุณาเลือกคณะของท่าน --</option>
+                <option value="engineering">คณะวิศวกรรมศาสตร์</option>
+                <option value="science">คณะวิทยาศาสตร์</option>
+                <option value="it">คณะเทคโนโลยีสารสนเทศ</option>
+                <option value="business">คณะบริหารธุรกิจ</option>
+                <option value="humanities">คณะมนุษยศาสตร์</option>
             </select>
         </div>
 
         <div class="form-group">
-            <label class="main-label">รูปแบบการทำงานที่สะดวก</label>
-            <div class="options-layout">
-                <label class="option-item">
-                    <input type="radio" name="workFormat" value="onsite" checked>
-                    <span>On-site (ทำงานที่ออฟฟิศ)</span>
+            <label class="field-title">ประเภทหลักสูตรนักศึกษา</label>
+            <div class="options-list">
+                <label class="option-label">
+                    <input type="radio" name="programType" value="regular" checked>
+                    <span>ภาคปกติ (Regular Program)</span>
                 </label>
-                <label class="option-item">
-                    <input type="radio" name="workFormat" value="remote">
-                    <span>Remote (ทำงานทางไกล 100%)</span>
+                <label class="option-label">
+                    <input type="radio" name="programType" value="international">
+                    <span>ภาคอินเตอร์ / นานาชาติ (International Program)</span>
                 </label>
-                <label class="option-item">
-                    <input type="radio" name="workFormat" value="hybrid">
-                    <span>Hybrid (เข้าออฟฟิศบางวัน)</span>
-                </label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label class="main-label">สวัสดิการเพิ่มเติมที่ต้องการสมัคร</label>
-            <div class="options-layout">
-                <label class="option-item">
-                    <input type="checkbox" name="benefits" value="health_ins">
-                    <span>ประกันสุขภาพกลุ่มและทันตกรรม</span>
-                </label>
-                <label class="option-item">
-                    <input type="checkbox" name="benefits" value="fitness">
-                    <span>สมาชิกฟิตเนสรายปีฟรี</span>
-                </label>
-                <label class="option-item">
-                    <input type="checkbox" name="benefits" value="allowance">
-                    <span>ค่าเบี้ยเลี้ยงและค่าน้ำมันสำหรับการเดินทาง</span>
+                <label class="option-label">
+                    <input type="radio" name="programType" value="special">
+                    <span>ภาคพิเศษ / เสาร์-อาทิตย์ (Special Program)</span>
                 </label>
             </div>
         </div>
 
         <div class="form-group">
-            <label for="additionalNotes" class="main-label">ประวัติการทำงานและข้อความแนะนำตัวเพิ่มเติม</label>
-            <textarea id="additionalNotes" name="additionalNotes" class="form-control" placeholder="เขียนรายละเอียดเกี่ยวกับตัวคุณย่อๆ เพื่อประกอบการพิจารณา..."></textarea>
+            <label class="field-title">กิจกรรมหรือชมรมที่สนใจร่วมงาน</label>
+            <div class="options-list">
+                <label class="option-label">
+                    <input type="checkbox" name="clubInterest" value="sports">
+                    <span>ชมรมกีฬาและการออกกำลังกาย</span>
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="clubInterest" value="tech">
+                    <span>ชมรมเทคโนโลยีและนวัตกรรมคอมพิวเตอร์</span>
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="clubInterest" value="arts">
+                    <span>ชมรมศิลปะ ดนตรี และการแสดง</span>
+                </label>
+            </div>
         </div>
 
-        <button type="submit" class="btn-submit">ส่งข้อมูลใบสมัคร</button>
+        <div class="form-group">
+            <label for="biography" class="field-title">ที่อยู่ปัจจุบัน หรือประวัติแพ้ยา/โรคประจำตัว (ถ้ามี)</label>
+            <textarea id="biography" name="biography" class="form-control" placeholder="กรอกข้อมูลที่อยู่ที่สามารถติดต่อได้ หรือข้อมูลสุขภาพเบื้องต้นของคุณ..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">ลงทะเบียนสมาชิกนักศึกษา</button>
 
     </form>
 </div>
